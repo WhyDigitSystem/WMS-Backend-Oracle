@@ -38,11 +38,11 @@ public class SecurityConfig {
 						"/api/inward/**", "/api/user/**", "/api/outward/**","/api/reversePick/**",
 						"/api/deliverychallan/**", "/api/codeconversion/**", "/api/vasputaway/**","/api/vasPick/**",
 						"/api/stockprocess/**", "/api/warehousemastercontroller/**",
-						"/api/inward/**", "/api/user/**", "/api/guhan/**", "/api/outward/**","/api/buyerOrder/**", "/api/commonmaster/**","/api/wmspickrequest/**","/api/wmsputaway/**",
+						"/api/inward/**", "/api/user/**", "/api/guhan/**", "/api/outward/**","/api/buyerOrder/**", "/api/commonmaster/**","/api/wmspickrequest/**","/api/mwmspickrequest/**","/api/wmsputaway/**","/api/mwmsputaway/**",
 						"/api/warehousemastercontroller/**", "/api/vasanth/**", "/api/vascontroller/**","/api/kitting/**",
 						"/api/gatePassIn/**", "/api/grn/**", "/api/putaway/**", "/api/stockRestate/**","/api/cycleCount/**","/api/License/**","/api/ticket/**",
-						"/api/inward/**", "/api/user/**", "/api/guhan/**", "/api/outward/**","/api/dashboardController/**","/api/Reports/**",
-						"/api/gatePassIn/**", "/api/grn/**", "/api/putaway/**", "/api/stockRestate/**","/api/salesReturn/**","/api/locationMovement/**","/api/deKitting/**","/api/pickrequest/**"
+						"/api/inward/**", "/api/user/**", "/api/guhan/**", "/api/outward/**","/api/dashboardController/**","/api/Reports/**","/api/InvoiceApproval/**",
+						"/api/gatePassIn/**", "/api/grn/**", "/api/putaway/**", "/api/stockRestate/**","/api/salesReturn/**","/api/locationMovement/**","/api/deKitting/**","api/config/**","api/email-test/**" ,"/api/negative-stock/**","/api/pickrequest/**","/api/test/**"
 								+ "")
 				.permitAll().antMatchers("/api/**").hasAnyRole("USER", "GUEST_USER").anyRequest().authenticated();
 		http.addFilterBefore(tokenAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);

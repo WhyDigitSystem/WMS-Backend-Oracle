@@ -18,7 +18,7 @@ public interface WMSPickRequestRepo extends JpaRepository<WMSPickRequestVO, Long
         String finYear, String branchCode, String client);
     
     // OR using @Query annotation with JPQL
-    @Query(nativeQuery = true,value="SELECT w.* FROM wt_pickrequesthdr w WHERE w.finyear =?1 AND w.branchcode =?2 AND w.client =?3 and to_date(createdon) = to_date(sysdate) ORDER BY w.docDate DESC")
+    @Query(nativeQuery = true,value="SELECT w.* FROM wt_pickrequesthdr w WHERE w.finyear =?1 AND w.branchcode =?2 AND w.client =?3 and to_date(createdon) = to_date('29-Aug-2025') ORDER BY w.docDate DESC")
     List<WMSPickRequestVO> findAllPickRequestDetails( String finYear,String branchCode, String client);
     
     // OR using native SQL query

@@ -41,4 +41,6 @@ public interface PickRequestService {
 
     List<Map<String, Object>> getPicrequestDashboard(Long orgId, String branchCode, String client, String month,
             String finyear);
+    
+    Map<String, Object> createUpdatePickRequestNew(Long pickRequestHdrId, List<Long> pickRequestDtlId);
 }

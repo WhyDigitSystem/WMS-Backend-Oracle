@@ -787,5 +787,29 @@ public class PickRequestServiceImpl implements PickRequestService {
 		return details1;
 
 	}
+	
+	
+
+	@Override
+	public Map<String, Object> createUpdatePickRequestNew(Long pickRequestHdrId, List<Long> pickRequestDtlId) {
+		
+		PickRequestVO pickRequestVO= pickRequestRepo.findById(pickRequestHdrId).get();
+		List<PickRequestDetailsVO>pickrequestdtlVOs=pickRequestDetailsRepo.findByPickRequestVO(pickRequestVO);
+		for(Long id:pickRequestDtlId) {
+			
+			PickRequestDetailsVO pickrequestdtlVO=pickRequestDetailsRepo.findById(id).get();
+			pickrequestdtlVO.setQcFlag("T");
+			pickrequestdtlVOs.add(pickrequestdtlVO);			
+		}
+		
+		pickRequestVO.setPickRequestDetailsVO(pickrequestdtlVOs);
+		pickRequestRepo.save(pickRequestVO);
+		PickRequestVO pickRequestVO1=pickRequestRepo.findById(pickRequestHdrId).get();
+		
+		Map<String, Object> response = new HashMap<String, Object>();
+		response.put("pickRequestVO", pickRequestVO1);
+		return response;
+	}
+
 
 }

@@ -69,7 +69,7 @@ public class BoExcelUploadVO {
 	@Column(name = "partdesc",length =150)
 	private String partDesc;
 
-	@Column(name = "batchno",length =25)
+	@Column(name = "batchno",length =40)
 	private String batchNo;
 
 	@Column(name = "sku",length =25)

@@ -271,11 +271,23 @@ public class BuyerOrderServiceImpl implements BuyerOrderService {
 
 	}
 
+//	@Override
+//	public int getAvlQtyByBO(Long orgId, String client, String branchCode, String warehouse, String branch,
+//			String partNo, String batch) {
+//		int result = buyerOrderRepo.getAvilableQty(orgId, client, branchCode, warehouse, branch, partNo, batch);
+//		return result;
+//		
+//	}
+	
 	@Override
 	public int getAvlQtyByBO(Long orgId, String client, String branchCode, String warehouse, String branch,
-			String partNo, String batch) {
-		int result = buyerOrderRepo.getAvilableQty(orgId, client, branchCode, warehouse, branch, partNo, batch);
-		return result;
+	        String partNo, String batch) {
+	    try {
+	        return buyerOrderRepo.getAvilableQty(orgId, client, branchCode, warehouse, branch, partNo, batch);
+	    } catch (NullPointerException e) {
+	        // Handle the case where repository tries to return null for primitive int
+	        return 0;
+	    }
 	}
 
 	@Override
@@ -699,7 +711,7 @@ public class BuyerOrderServiceImpl implements BuyerOrderService {
 					multipleBODTO.getBranchCode(), multipleBODTO.getWarehouse(), multipleBODTO.getBranch(),
 					boExcelUploadVO2.getPartNo(), boExcelUploadVO2.getBatchNo());
 			int orderqtyupload = boExcelUploadVO2.getQty();
-			if (avlqty >= orderqtyupload) {
+//			if (avlqty >= orderqtyupload) {
 				detailsVO.setAvailQty(getAvlQtyByBO(multipleBODTO.getOrgId(), multipleBODTO.getClient(),
 						multipleBODTO.getBranchCode(), multipleBODTO.getWarehouse(), multipleBODTO.getBranch(),
 						boExcelUploadVO2.getPartNo(), boExcelUploadVO2.getBatchNo()));
@@ -712,9 +724,9 @@ public class BuyerOrderServiceImpl implements BuyerOrderService {
 				avilQty = avilQty + avlqty;
 				orderQty = orderQty + orderqtyupload;
 				detailsVO.setBuyerOrderVO(buyerOrderVO);
-			} else {
-				continue;
-			}
+//			} else {
+//				continue;
+//			}
 			detailsVOList.add(detailsVO);
 		}
 		buyerOrderVO.setTotalOrderQty(orderQty);

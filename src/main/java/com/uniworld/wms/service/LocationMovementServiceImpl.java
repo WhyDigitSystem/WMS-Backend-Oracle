@@ -246,6 +246,7 @@ public class LocationMovementServiceImpl implements LocationMovementService {
 
 		locationMovementVO.setOrgId(locationMovementDTO.getOrgId());
 		locationMovementVO.setCustomer(locationMovementDTO.getCustomer());
+		locationMovementVO.setBranch(locationMovementDTO.getBranch());
 		locationMovementVO.setFinYear(locationMovementDTO.getFinYear());
 		locationMovementVO.setClient(locationMovementDTO.getClient());
 		locationMovementVO.setBranchCode(locationMovementDTO.getBranchCode());
@@ -277,7 +278,7 @@ public class LocationMovementServiceImpl implements LocationMovementService {
 		List<LocationMovementDetailsVO> locationMovementDetailsVOs = new ArrayList<>();
 		for (LocationMovementDetailsDTO locationMovementDetailsDTO : locationMovementDTO
 				.getLocationMovementDetailsDTO()) {
-			if (locationMovementDetailsDTO.getToQty() <= locationMovementDetailsDTO.getFromQty()) {
+			if (locationMovementDetailsDTO.getToQty() > locationMovementDetailsDTO.getFromQty()) {
 				throw new IllegalArgumentException("ToQuantity cannot be greater than FromQuantity for partNo: "
 						+ locationMovementDetailsDTO.getPartNo());
 			}
