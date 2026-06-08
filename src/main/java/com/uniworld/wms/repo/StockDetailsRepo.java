@@ -43,7 +43,7 @@ public interface StockDetailsRepo extends JpaRepository<StockDetailsVO, Long> {
 			+ "and (batch=?8 or batch is null)\r\n"
 			+ "group by partno,partdesc,sku,grnno,grndate,batch,batchdate,expdate,bintype,binclass,celltype,core,bin,qcflag having sum(sqty)>0)) a")
 	int getAvlQtyforVasPutaway(Long orgId, String branchCode, String warehouse, String client, String fromBin,
-			String partNo, String grnNo, String batchNo);
+			String partNo, String grnNo, String batchNo); 
 
 	@Query(nativeQuery = true, value = "select sqty from(\r\n"
 			+ "            select partno,partdesc,sku,grnno,grndate,batch,batchdate,expdate,bintype,binclass,celltype,core,bin,qcflag,sum(sqty)sqty from stockdetails \r\n"

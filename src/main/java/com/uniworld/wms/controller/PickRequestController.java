@@ -283,6 +283,28 @@ public class PickRequestController extends BaseController {
 		LOGGER.debug(CommonConstant.ENDING_METHOD, methodName);
 		return ResponseEntity.ok().body(responseDTO);
 	}
+	
+	@PutMapping("/updatePick")
+	public ResponseEntity<ResponseDTO> createUpdatePickRequest(@RequestParam Long pickRequestHdrId,@RequestParam List<Long> pickRequestDtlId ) {
+		String methodName = "createUpdatePickRequest()";
+		LOGGER.debug(CommonConstant.STARTING_METHOD, methodName);
+		String errorMsg = null;
+		Map<String, Object> responseObjectsMap = new HashMap<>();
+		ResponseDTO responseDTO = null;
+		try {
+			Map<String, Object> pickRequestVO = pickRequestService.createUpdatePickRequestNew(pickRequestHdrId,pickRequestDtlId);
+			responseObjectsMap.put(CommonConstant.STRING_MESSAGE, "Success Fully Updated");
+			responseObjectsMap.put("pickRequestVO", pickRequestVO.get("pickRequestVO"));
+			responseDTO = createServiceResponse(responseObjectsMap);
+		} catch (Exception e) {
+			errorMsg = e.getMessage();
+			LOGGER.error(UserConstants.ERROR_MSG_METHOD_NAME, methodName, errorMsg);
+			responseDTO = createServiceResponseError(responseObjectsMap, errorMsg, errorMsg);
+		}
+		LOGGER.debug(CommonConstant.ENDING_METHOD, methodName);
+		return ResponseEntity.ok().body(responseDTO);
+	}
+	
 
 }
 

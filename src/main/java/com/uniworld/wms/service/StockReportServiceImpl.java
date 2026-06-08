@@ -339,8 +339,8 @@ public class StockReportServiceImpl implements StockReportService {
 					try {
 						StockDetailsVO stockDetailsVO = new StockDetailsVO();
 
-						MaterialVO materialVO = materialRepo.findPartNoDetails(orgId, customer, client,
-								getStringCellValue(row.getCell(0)));
+//						MaterialVO materialVO = materialRepo.findPartNoDetails(orgId, customer, client,
+//								getStringCellValue(row.getCell(0)));
 
 						Set<Object[]> bindetails = locationMappingDetailsRepo.getBinDetails(orgId, branchCode,
 								warehouse, client, getStringCellValue(row.getCell(8)));
@@ -358,11 +358,12 @@ public class StockReportServiceImpl implements StockReportService {
 						String grnNo=getStringCellValue(row.getCell(3));
 						String batchNo=getStringCellValue(row.getCell(5));
 						// Extract values from the Excel file for specific fields
-						stockDetailsVO.setPartno(materialVO.getPartno());
-						stockDetailsVO.setPartDesc(materialVO.getPartDesc());
-						stockDetailsVO.setSku(materialVO.getSku());
+						stockDetailsVO.setPartno(getStringCellValue(row.getCell(0)));
+						stockDetailsVO.setPartDesc(getStringCellValue(row.getCell(1)));
+						stockDetailsVO.setSku(getStringCellValue(row.getCell(2)));
 						stockDetailsVO.setBin(getStringCellValue(row.getCell(8)));
 						stockDetailsVO.setSQty(getNumericCellValue(row.getCell(9)));
+						
 						
 						if (grnNo == null || grnNo.trim().isEmpty()) {
 							stockDetailsVO.setGrnNo("OPSTOCK");
@@ -386,12 +387,12 @@ public class StockReportServiceImpl implements StockReportService {
 						    stockDetailsVO.setExpDate(parseDate(getStringCellValue(row.getCell(7))));
 						}
 						
-						stockDetailsVO.setSSku(materialVO.getSku());
+						stockDetailsVO.setSSku(getStringCellValue(row.getCell(3)));
 						stockDetailsVO.setUpdatedBy(createdBy);
 						stockDetailsVO.setOrgId(orgId);
 						stockDetailsVO.setRefNo("OPSTOCK");
 						stockDetailsVO.setRefDate(LocalDate.now());
-						stockDetailsVO.setPcKey(materialVO.getParentChildKey());
+//						stockDetailsVO.setPcKey(materialVO.getParentChildKey());
 						stockDetailsVO.setCreatedBy(createdBy);
 						stockDetailsVO.setBranchCode(branchCode);
 						stockDetailsVO.setBranch(branch);

@@ -53,13 +53,16 @@ public interface BuyerOrderRepo extends JpaRepository<BuyerOrderVO, Long> {
 	Set<Object[]> getBoSku(Long orgId, String branchCode, String client,String warehouse,String orderno);
 
 	
-	@Query(nativeQuery =true,value = "select sum(sqty) as sqty from stockdetails where orgid=?1 and partno=?6 and branchcode=?3 and\n"
-			+ "(batch=?7 or batch is null) and warehouse=?4 \n"
-			+ "and branch=?5 and client=?2  and status='R'\n"
-			+ " group by partno,partdesc,batch,warehouse")
-	int getAvilableQty(Long orgId, String client, String branchCode, String warehouse, String branch,
-			String partNo, String batch);
+//	@Query(nativeQuery =true,value = "select nvl(sum(sqty),0) as sqty from stockdetails where orgid=?1 and partno=?6 and branchcode=?3 and\n"
+//			+ "(batch=?7 or batch is null) and warehouse=?4 \n"
+//			+ "and branch=?5 and client=?2  and status='R'\n"
+//			+ " group by partno,partdesc,batch,warehouse")
+//	int getAvilableQty(Long orgId, String client, String branchCode, String warehouse, String branch,
+//			String partNo, String batch);
 
+	@Query(nativeQuery = true, value = "select nvl(sum(sqty),0) from stockdetails where orgid=?1 and partno=?6 and branchcode=?3 and (batch=?7 or batch is null) and warehouse=?4 and branch=?5 and client=?2 and status='R'")
+	int getAvilableQty(Long orgId, String client, String branchCode, String warehouse, String branch,
+	        String partNo, String batch);
 
 	@Query(value = "select * from buyerorder where orgid=?1 and finYear=?2 and branch=?3 and branchcode=?4 and client=?5 and warehouse=?6 Order By docid desc",nativeQuery =true)
 	List<BuyerOrderVO> findByBo(Long orgId, String finYear, String branch, String branchCode,
@@ -74,9 +77,14 @@ public interface BuyerOrderRepo extends JpaRepository<BuyerOrderVO, Long> {
 	List<BuyerOrderVO> findBuyerRefNoFromBuyerOrderForPickRequest(Long orgId, String finYear, String branchCode,
 			String warehouse, String client);
 
-	@Query(nativeQuery = true, value = "select sum(sqty) from stockdetails where orgid=?1 and partno=?6 and branchcode=?3 and\n"
+//	@Query(nativeQuery = true, value = "select sum(sqty) from stockdetails where orgid=?1 and partno=?6 and branchcode=?3 and\n"
+//			+ "batch=?7 and warehouse=?4 and branch=?5 and client=?2  and status='R'")
+//	int getAvlQtyByBO(Long orgId, String client, String branchCode, String warehouse, String branch, String partNo, String batch);
+	
+	@Query(nativeQuery = true, value = "select nvl(sum(sqty),0) from stockdetails where orgid=?1 and partno=?6 and branchcode=?3 and\n"
 			+ "batch=?7 and warehouse=?4 and branch=?5 and client=?2  and status='R'")
 	int getAvlQtyByBO(Long orgId, String client, String branchCode, String warehouse, String branch, String partNo, String batch);
+	
 
 	@Query("select a.totalOrderQty from BuyerOrderVO a where a.docId=?1")
 	int getTotalOrderQty(String buyerOrderNo);
@@ -86,15 +94,22 @@ public interface BuyerOrderRepo extends JpaRepository<BuyerOrderVO, Long> {
 
 	BuyerOrderVO findByOrderNoAndOrgIdAndClient(String orderNo, Long orgId, String client);
 
-	@Query(nativeQuery = true, value = "select c.docid,c.docdate,c.orderno,c.orderdate,c.refno,c.refdate,C.invoiceno,C.billto,C.billtoshortname,C.buyer,C.buyershortname,rownum sno from buyerorder c where c.cancel=0 and c.docid not in (\r\n"
-			+ "                select a.buyerorderno from (\r\n"
-			+ "                    select orgid, branch, branchcode, customer, client, warehouse, buyerorderno, buyerorderdate\r\n"
-			+ "                    from pickrequest \r\n"
-			+ "                    where orgid=?1 and finyear=?2 and branchcode=?3 and warehouse=?4 and client=?5\r\n"
-			+ "                    group by orgid, branch, branchcode, customer, client, warehouse, buyerorderno, buyerorderdate \r\n"
-			+ "                ) a) group by c.docid,c.docdate,c.orderno,c.orderdate,c.refno,c.refdate,C.invoiceno,C.billto,C.billtoshortname,C.buyer,C.buyershortname,rownum order by c.docid asc")
-	Set<Object[]> getPendingBuyerOrderDetails(Long orgId, String finYear, String branchCode, String warehouse,
-			String client);
+	@Query(nativeQuery = true, value = "select c.docid, c.docdate, c.orderno, c.orderdate, c.refno, c.refdate, c.invoiceno, c.billto, c.billtoshortname, c.buyer, c.buyershortname, rownum sno " +
+	        "from buyerorder c " +
+	        "where c.cancel = 0 " +
+	        "and c.docid not in ( " +
+	        "    select a.buyerorderno " +
+	        "    from ( " +
+	        "        select orgid, branch, branchcode, customer, client, warehouse, buyerorderno, buyerorderdate " +
+	        "        from pickrequest " +
+	        "        where orgid = ?1 and finyear = ?2 and branchcode = ?3 and warehouse = ?4 and client = ?5 " +
+	        "        group by orgid, branch, branchcode, customer, client, warehouse, buyerorderno, buyerorderdate " +
+	        "    ) a " +
+	        ") " +
+	        "and c.orgid = ?1 and c.finyear = ?2 and c.branchcode = ?3 and c.warehouse = ?4 and c.client = ?5 " +
+	        "group by c.docid, c.docdate, c.orderno, c.orderdate, c.refno, c.refdate, c.invoiceno, c.billto, c.billtoshortname, c.buyer, c.buyershortname, rownum " +
+	        "order by c.docid asc")
+	Set<Object[]> getPendingBuyerOrderDetails(Long orgId, String finYear, String branchCode, String warehouse, String client);
 	
 	
 	
